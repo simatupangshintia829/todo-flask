@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Daftar Todo</h2>
+  {% if todos %}
+    <table>
+      <thead>
+        <tr><th>Judul</th><th>Kategori</th><th>Dibuat</th><th>Aksi</th></tr>
+      </thead>
+      <tbody>
+        {% for t in todos %}
+        <tr>
+          <td>
+            <strong>{{ t['title'] }}</strong><br>
+            <small>{{ t['description'] }}</small>
+          </td>
+          <td>{{ t['category'] }}</td>
+          <td>{{ t['created_at'] }}</td>
+          <td>
+            <a href="{{ url_for('edit', todo_id=t['id']) }}">Edit</a>
+            <form action="{{ url_for('delete', todo_id=t['id']) }}" method="post" style="display:inline"
+                  onsubmit="return confirm('Hapus todo ini?');">
+              <button type="submit">Hapus</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Belum ada todo. <a href="{{ url_for('add') }}">Tambah sekarang</a>.</p>
+  {% endif %}
+{% endblock %}
+

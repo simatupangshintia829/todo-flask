@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+  {% if action == 'add' %}
+    <h2>Tambah Todo</h2>
+    <form method="post">
+  {% else %}
+    <h2>Edit Todo</h2>
+    <form method="post" action="{{ url_for('edit', todo_id=todo['id']) }}">
+  {% endif %}
+      <label>Judul:<br>
+        <input type="text" name="title" value="{{ todo['title'] if todo else '' }}" required>
+      </label><br><br>
+      <label>Deskripsi:<br>
+        <textarea name="description">{{ todo['description'] if todo else '' }}</textarea>
+      </label><br><br>
+      <label>Kategori:<br>
+        <select name="category" required>
+          <option value="">--Pilih--</option>
+          <option value="pribadi" {% if todo and todo['category']=='pribadi' %}selected{% endif %}>Pribadi</option>
+          <option value="riset" {% if todo and todo['category']=='riset' %}selected{% endif %}>Riset</option>
+        </select>
+      </label><br><br>
+      <button type="submit">{% if action=='add' %}Tambah{% else %}Simpan{% endif %}</button>
+      <a href="{{ url_for('index') }}">Batal</a>
+    </form>
+{% endblock %}
+

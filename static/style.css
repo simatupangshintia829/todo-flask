@@ -1,0 +1,10 @@
+/* style.css sederhana */
+body { font-family: Arial, sans-serif; background:#f9f9f9; color:#222; padding:20px; }
+.container { max-width:900px; margin:0 auto; background:white; padding:20px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.06); }
+header h1 { margin:0; }
+table { width:100%; border-collapse: collapse; margin-top:10px; }
+th, td { padding:8px; border-bottom:1px solid #eee; text-align:left; vertical-align:top; }
+.flash { background:#fffbcc; border:1px solid #ffd; padding:8px; margin:10px 0; }
+button { padding:6px 10px; border-radius:4px; cursor:pointer; }
+form { margin:0; }
+
